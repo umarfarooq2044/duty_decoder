@@ -8,6 +8,13 @@ export const metadata: Metadata = {
     description:
         "Human-readable sitemap of DutyDecoder: Browse all 50 country import duty calculators, customs guides, landed cost tools, and compliance policies.",
     alternates: { canonical: "/sitemap/" },
+    openGraph: {
+        title: "HTML Sitemap — Global Trade & Customs Directory",
+        description: "Human-readable sitemap of DutyDecoder: Browse all 50 country import duty calculators, customs guides, landed cost tools, and compliance policies.",
+        url: "/sitemap/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 export default function HtmlSitemapPage() {

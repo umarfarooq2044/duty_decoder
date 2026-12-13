@@ -2,6 +2,7 @@ import { COUNTRY_BY_SLUG, ALL_COUNTRY_SLUGS } from "@/lib/countries";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { CountrySupportPage } from "@/components/CountrySupportPage";
 import type { Metadata } from "next";
+import { seoTitle } from "@/lib/seo/title";
 
 export async function generateStaticParams() {
     return ALL_COUNTRY_SLUGS.map(slug => ({ "country-slug": slug }));
@@ -20,13 +21,13 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
     const description = pageData?.meta_description || `Comprehensive customs clearance guide for ${country.name}.`;
 
     return {
-        title,
+        title: seoTitle(title, title),
         description,
         alternates: { canonical: `/${slug}/customs-clearance/` },
         openGraph: {
             title,
             description,
-            url: `/${slug}/customs-clearance`,
+            url: `/${slug}/customs-clearance/`,
             type: "article",
         }
     };

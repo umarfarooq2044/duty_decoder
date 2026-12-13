@@ -37,6 +37,12 @@ export default function robots(): MetadataRoute.Robots {
                 allow: "/",
                 disallow: ["/api/"],
             },
+            // AI *search* crawlers (they cite and link back): ChatGPT search, Claude search
+            {
+                userAgent: ["OAI-SearchBot", "Claude-SearchBot", "Claude-User"],
+                allow: "/",
+                disallow: ["/api/"],
+            },
             // Block raw AI scrapers from mass-scraping database
             {
                 userAgent: "GPTBot",
@@ -48,7 +54,7 @@ export default function robots(): MetadataRoute.Robots {
             },
 
             {
-                userAgent: "anthropic-ai",
+                userAgent: ["anthropic-ai", "ClaudeBot"],
                 disallow: ["/"],
             },
             {

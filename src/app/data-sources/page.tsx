@@ -7,6 +7,13 @@ export const metadata: Metadata = {
     description:
         "Complete directory of government customs schedules, international trade databases, update cadences, and rate correction protocols powering DutyDecoder.",
     alternates: { canonical: "/data-sources/" },
+    openGraph: {
+        title: "Official Data Sources & Tariff Schedules Register",
+        description: "Complete directory of government customs schedules, international trade databases, update cadences, and rate correction protocols powering DutyDecoder.",
+        url: "/data-sources/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 const jsonLd = {

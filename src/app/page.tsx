@@ -40,7 +40,7 @@ import {
 export const revalidate = 3600; // Refresh every hour for freshness
 
 export const metadata: Metadata = {
-    title: "Calculate Import Duty, Tax & Total Landed Cost",
+    title: { absolute: "Free Import Duty & Landed Cost Calculator | DutyDecoder" },
     description: "Calculate import duties, customs taxes, VAT, and total landed costs for 50+ countries instantly. Free AI-powered calculator with 5,000+ trade routes.",
     keywords: [
         "import duty calculator",
@@ -115,10 +115,10 @@ export default async function HomePage() {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "DutyDecoder Calculator",
-        "url": process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com",
+        "url": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/`,
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "image": "https://dutydecoder.com/icon.svg",
+        "image": "https://dutydecoder.com/logo.png",
         "description": "AI-powered import duty calculator and landed cost estimator covering 5,000+ trade routes across 50+ countries.",
         "featureList": [
             "AI HS Code Classification",
@@ -152,17 +152,12 @@ export default async function HomePage() {
         mainEntity: faqData.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]*>/g, '') } })),
     };
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org", "@type": "BreadcrumbList",
-        itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com" }],
-    };
-
     const recentItemsList = recentPages?.length ? {
         "@context": "https://schema.org", "@type": "ItemList",
         name: "Recent Landed Cost Calculations",
         itemListElement: recentPages.map((p, i) => ({
             "@type": "ListItem", position: i + 1,
-            url: `${process.env.NEXT_PUBLIC_BASE_URL || ""}/calculate/${p.slug}`,
+            url: `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/calculate/${p.slug}/`,
             name: `${p.product_description} — ${CN[p.origin_country] || p.origin_country} to ${CN[p.destination_country] || p.destination_country}`,
         })),
     } : null;
@@ -172,7 +167,6 @@ export default async function HomePage() {
             {/* Schemas */}
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
             {recentItemsList && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(recentItemsList) }} />}
 
             {/* ═══ HERO SECTION ═══ */}

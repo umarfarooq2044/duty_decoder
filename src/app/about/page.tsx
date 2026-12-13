@@ -7,6 +7,13 @@ export const metadata: Metadata = {
     description:
         "Learn about DutyDecoder — an independent international trade intelligence platform providing import duty calculations, AI HS code classification, and landed cost forecasting.",
     alternates: { canonical: "/about/" },
+    openGraph: {
+        title: "About Us — Global Trade Compliance Platform",
+        description: "Learn about DutyDecoder — an independent international trade intelligence platform providing import duty calculations, AI HS code classification, and landed cost forecasting.",
+        url: "/about/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 const jsonLd = {

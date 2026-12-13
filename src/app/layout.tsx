@@ -75,17 +75,40 @@ export const metadata: Metadata = {
             "max-snippet": -1,
         },
     },
-    alternates: {
-        languages: {
-            "en": "/",
-        },
-    },
     verification: {
         google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
         other: {
             ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : {}),
         },
     },
+};
+
+const SITE_URL = (process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com").replace(/\/+$/, "");
+
+const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: "DutyDecoder",
+            url: `${SITE_URL}/`,
+            logo: {
+                "@type": "ImageObject",
+                url: `${SITE_URL}/logo.png`,
+                width: 512,
+                height: 512,
+            },
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            name: "DutyDecoder",
+            url: `${SITE_URL}/`,
+            inLanguage: "en",
+            publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+    ],
 };
 
 export default function RootLayout({
@@ -97,18 +120,23 @@ export default function RootLayout({
         <html lang="en" className={`${heading.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
             <head>
 
-                <meta charSet="utf-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <meta name="robots" content="max-image-preview:large" />
                 <meta name="google-adsense-account" content={process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-6219371790903754"} />
-                <link rel="alternate" hrefLang="en" href="https://dutydecoder.com/" />
-                <link rel="alternate" hrefLang="x-default" href="https://dutydecoder.com/" />
+                {/* ── Sitewide social share image (pages set title/url; the image is shared) ── */}
+                <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+                <meta property="og:image:alt" content="DutyDecoder: free import duty, VAT and landed cost calculator" />
+                <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
 
-                {/* ── Resource Preconnects for Faster Mobile First Contentful Paint ── */}
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                {/* Fonts are self-hosted by next/font, so no Google Fonts preconnect is needed. */}
                 <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
                 <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+                {/* ── Sitewide Organization + WebSite entity (helps Google & AI engines understand the brand) ── */}
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+                />
 
                 {/* ── Google Consent Mode v2 Default (denied until user explicit choice) ── */}
                 <script

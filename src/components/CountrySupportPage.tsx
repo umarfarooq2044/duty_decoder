@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { COUNTRY_BY_SLUG } from "@/lib/countries";
 import Link from "next/link";
+import { absoluteUrl } from "@/lib/seo/title";
 
 interface SupportPageProps {
     slug: string;
@@ -34,9 +35,9 @@ export function CountrySupportPage({ slug, pageType, data }: SupportPageProps) {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com" },
-            { "@type": "ListItem", "position": 2, "name": country.name, "item": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/${slug}` },
-            { "@type": "ListItem", "position": 3, "name": pageTitle, "item": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}${data.url}` }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": absoluteUrl("/") },
+            { "@type": "ListItem", "position": 2, "name": country.name, "item": absoluteUrl(`/${slug}/`) },
+            { "@type": "ListItem", "position": 3, "name": pageTitle, ...(data.url ? { "item": absoluteUrl(data.url) } : {}) }
         ]
     };
 

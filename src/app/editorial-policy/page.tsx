@@ -7,6 +7,13 @@ export const metadata: Metadata = {
     description:
         "DutyDecoder Editorial Policy: Learn how our trade compliance research is conducted, how tariff schedules are verified, human editorial accountability, and how AI technology is ethically utilized.",
     alternates: { canonical: "/editorial-policy/" },
+    openGraph: {
+        title: "Editorial Policy & Verification Standards",
+        description: "DutyDecoder Editorial Policy: Learn how our trade compliance research is conducted, how tariff schedules are verified, human editorial accountability, and how AI technology is ethically utilized.",
+        url: "/editorial-policy/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 const jsonLd = {

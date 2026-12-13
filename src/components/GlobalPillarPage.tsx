@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { absoluteUrl } from "@/lib/seo/title";
 import { getServerSupabase } from "@/lib/supabase/server";
 
 interface GlobalPillarPageProps {
@@ -37,8 +38,8 @@ export async function GlobalPillarPage({ slug }: GlobalPillarPageProps) {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com" },
-            { "@type": "ListItem", "position": 2, "name": data.h1, "item": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/${slug}` }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": absoluteUrl("/") },
+            { "@type": "ListItem", "position": 2, "name": data.h1, "item": absoluteUrl(`/${slug}/`) }
         ]
     };
 
@@ -47,11 +48,14 @@ export async function GlobalPillarPage({ slug }: GlobalPillarPageProps) {
         "@type": "Article",
         "headline": data.seo_title || data.h1,
         "description": data.meta_description,
-        "author": { "@type": "Organization", "name": "DutyDecoder" },
-        "publisher": { "@type": "Organization", "name": "DutyDecoder" },
+        "image": absoluteUrl("/logo.png"),
+        "author": { "@type": "Organization", "name": "DutyDecoder", "url": absoluteUrl("/about/") },
+        "publisher": { "@type": "Organization", "name": "DutyDecoder", "logo": { "@type": "ImageObject", "url": absoluteUrl("/logo.png") } },
+        ...(data.updated_at ? { "dateModified": data.updated_at } : {}),
+        ...(data.created_at ? { "datePublished": data.created_at } : {}),
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/${slug}`
+            "@id": absoluteUrl(`/${slug}/`)
         }
     };
 

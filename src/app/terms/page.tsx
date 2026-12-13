@@ -3,7 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Terms of Service",
     description: "Terms of Service for DutyDecoder — rules and conditions governing your use of our import duty calculator and trade compliance platform.",
-    alternates: { canonical: "/terms/" }
+    alternates: { canonical: "/terms/" },
+    openGraph: {
+        title: "Terms of Service",
+        description: "Terms of Service for DutyDecoder — rules and conditions governing your use of our import duty calculator and trade compliance platform.",
+        url: "/terms/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 export default function TermsPage() {

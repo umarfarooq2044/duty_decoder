@@ -3,6 +3,7 @@ import { COUNTRY_BY_SLUG, ALL_COUNTRY_SLUGS } from "@/lib/countries";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import type { Metadata } from "next";
+import { seoTitle } from "@/lib/seo/title";
 import Link from "next/link";
 
 interface PageProps {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const hub = data?.hub_page as any;
 
     return {
-        title: hub?.title || `Import Duty & Customs Guide for ${country.name} | 2026`,
+        title: seoTitle(hub?.title, `${country.name} Import Duty & Customs Guide 2026`),
         description: hub?.meta_description || `Complete 2026 guide to import duties, ${country.vatLabel}, HS codes, and customs clearance for ${country.name}.`,
         alternates: { canonical: `/${slug}/` },
         keywords: [

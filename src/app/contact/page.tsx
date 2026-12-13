@@ -8,6 +8,13 @@ export const metadata: Metadata = {
     description:
         "Get in touch with the DutyDecoder team for support, business inquiries, tariff data corrections, or partnership opportunities. We respond within 1–2 business days.",
     alternates: { canonical: "/contact/" },
+    openGraph: {
+        title: "Contact Us — Trade Compliance & Support",
+        description: "Get in touch with the DutyDecoder team for support, business inquiries, tariff data corrections, or partnership opportunities. We respond within 1–2 business days.",
+        url: "/contact/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 const jsonLd = {

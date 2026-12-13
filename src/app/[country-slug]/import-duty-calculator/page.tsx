@@ -3,6 +3,7 @@ import { COUNTRY_BY_SLUG, ALL_COUNTRY_SLUGS } from "@/lib/countries";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { CountryCalculatorForm } from "@/components/calculator/CountryCalculatorForm";
 import type { Metadata } from "next";
+import { seoTitle } from "@/lib/seo/title";
 import Link from "next/link";
 
 interface PageProps {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const calc = data?.calculator_page as any;
 
     return {
-        title: calc?.title || `${country.name} Import Duty Calculator — Free 2026 Rates & Landed Cost`,
+        title: seoTitle(calc?.title, `${country.name} Import Duty Calculator: 2026 Rates & Landed Cost`),
         description: calc?.meta_description || `Calculate exact 2026 import duties, ${country.vatLabel}, customs tariffs, and total landed costs for ${country.name}. AI-powered HS code classification with real-time ${country.currency} conversion.`,
         alternates: { canonical: `/${slug}/import-duty-calculator/` },
         keywords: [
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         openGraph: {
             title: calc?.title || `${country.name} Import Duty Calculator — Free 2026 Rates`,
             description: calc?.meta_description || `Calculate 2026 import duties, ${country.vatLabel}, and landed costs for ${country.name}. Free AI-powered tariff classification.`,
-            url: `/${slug}/import-duty-calculator`,
+            url: `/${slug}/import-duty-calculator/`,
             type: "website",
         }
     };
@@ -215,7 +216,7 @@ export default async function CountryCalculatorPage({ params }: PageProps) {
         "url": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/${slug}/import-duty-calculator`,
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "image": "https://dutydecoder.com/icon.svg",
+        "image": "https://dutydecoder.com/logo.png",
         "description": `Calculate exact 2026 import duties, ${country.vatLabel}, and total landed costs for goods imported to ${country.name}.`,
         "featureList": [
             "AI HS Code Classification",
