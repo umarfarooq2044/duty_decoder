@@ -3,7 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Disclaimer",
     description: "Important disclaimers regarding the use of DutyDecoder's import duty calculator, HS code classification, and landed cost estimates.",
-    alternates: { canonical: "/disclaimer/" }
+    alternates: { canonical: "/disclaimer/" },
+    openGraph: {
+        title: "Disclaimer",
+        description: "Important disclaimers regarding the use of DutyDecoder's import duty calculator, HS code classification, and landed cost estimates.",
+        url: "/disclaimer/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 export default function DisclaimerPage() {

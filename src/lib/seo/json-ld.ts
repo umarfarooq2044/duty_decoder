@@ -26,12 +26,12 @@ export function generateProductJsonLd(input: ProductJsonLdInput): object {
         url: input.url,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        image: "https://dutydecoder.com/icon.svg",
+        image: "https://dutydecoder.com/logo.png",
         provider: {
             "@type": "Organization",
             name: "DutyDecoder",
             url: "https://dutydecoder.com",
-            logo: "https://dutydecoder.com/icon.svg"
+            logo: "https://dutydecoder.com/logo.png"
         },
         additionalProperty: [
             {

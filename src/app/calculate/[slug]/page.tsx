@@ -9,6 +9,8 @@ import { LandedCostSummaryCard } from "@/components/calculator/LandedCostSummary
 import { DataIntegrityBadge } from "@/components/DataIntegrityBadge";
 import { PrintReportButton } from "@/components/calculator/PrintReportButton";
 import { Metadata } from "next";
+import { isRouteQualityGated } from "@/lib/seo/quality-gate";
+import { seoTitle } from "@/lib/seo/title";
 
 
 interface PageProps {
@@ -25,35 +27,6 @@ function getCountryName(code: string | undefined): string {
     }
 }
 
-// Programmatic Quality Gate Evaluator
-function isRouteQualityGated(data: any): boolean {
-    if (!data) return false;
-    if (data.needs_human_review) return false;
-
-    // 1. Must have valid computed breakdown
-    if (!data.calculation_json) return false;
-
-    // 2. Minimum 250 words of unique explanatory content
-    const guideWords = data.guide_html
-        ? data.guide_html.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length
-        : 0;
-    const insightWords = data.market_insight
-        ? data.market_insight.trim().split(/\s+/).filter(Boolean).length
-        : 0;
-    const problemWords =
-        (data.semantic_h2_problem || "").trim().split(/\s+/).filter(Boolean).length +
-        (data.semantic_h2_solution || "").trim().split(/\s+/).filter(Boolean).length;
-
-    const totalWords = guideWords + insightWords + problemWords;
-    if (totalWords < 250) return false;
-
-    // 3. Must have at least 3 structured FAQs
-    const faqs = Array.isArray(data.faqs_json) ? data.faqs_json : [];
-    if (faqs.length < 3) return false;
-
-    return true;
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     try {
         const { slug } = await params;
@@ -66,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         const isQualityGated = isRouteQualityGated(data);
 
         return {
-            title: data.seo_title || `Import Duty & Landed Cost: ${data.product_description}`,
+            title: seoTitle(data.seo_title, `${data.product_description} Import Duty: ${originName} to ${destName}`),
             description: data.seo_description || `Calculate landed cost and customs duty for importing ${data.product_description} from ${originName} to ${destName}.`,
             alternates: { canonical: `/calculate/${slug}/` },
             robots: {
@@ -90,7 +63,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             openGraph: {
                 title: data.seo_title || `Import Duty & Landed Cost: ${data.product_description}`,
                 description: data.seo_description || `Calculate landed cost and customs duty for importing ${data.product_description} from ${originName} to ${destName}.`,
-                url: `/calculate/${slug}`,
+                url: `/calculate/${slug}/`,
                 type: "article",
             }
         };
@@ -197,14 +170,21 @@ export default async function CalculatePage({ params }: PageProps) {
     const originLabel = getCountryName(calculation.origin_country);
     const countryLabel = getCountryName(calculation.destination_country);
 
+    // Link the breadcrumb to the real country hub (e.g. /united-states/), not the ISO code (/us), which 404s.
+    const destHubSlug = COUNTRY_BY_CODE[calculation.destination_country?.toUpperCase() ?? ""]?.slug;
+
     const breadcrumbJsonLd = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl },
-            { "@type": "ListItem", "position": 2, "name": "Calculators", "item": `${baseUrl}/calculate` },
-            { "@type": "ListItem", "position": 3, "name": countryLabel, "item": `${baseUrl}/${calculation.destination_country?.toLowerCase()}` },
-            { "@type": "ListItem", "position": 4, "name": calculation.product_description, "item": canonicalUrl }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${baseUrl}/` },
+            { "@type": "ListItem", "position": 2, "name": "Calculators", "item": `${baseUrl}/calculate/` },
+            ...(destHubSlug
+                ? [
+                    { "@type": "ListItem", "position": 3, "name": countryLabel, "item": `${baseUrl}/${destHubSlug}/` },
+                    { "@type": "ListItem", "position": 4, "name": calculation.product_description, "item": canonicalUrl },
+                ]
+                : [{ "@type": "ListItem", "position": 3, "name": calculation.product_description, "item": canonicalUrl }])
         ]
     };
 

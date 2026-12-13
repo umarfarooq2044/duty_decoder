@@ -7,6 +7,13 @@ export const metadata: Metadata = {
     description:
         "DutyDecoder Privacy Policy: Comprehensive disclosure of data collection, cookie usage, Google advertising practices, GDPR/UK-GDPR rights, CCPA compliance, and user privacy controls.",
     alternates: { canonical: "/privacy/" },
+    openGraph: {
+        title: "Privacy Policy — Data Protection & Cookie Disclosure",
+        description: "DutyDecoder Privacy Policy: Comprehensive disclosure of data collection, cookie usage, Google advertising practices, GDPR/UK-GDPR rights, CCPA compliance, and user privacy controls.",
+        url: "/privacy/",
+        type: "website",
+        siteName: "DutyDecoder",
+    },
 };
 
 export default function PrivacyPage() {

@@ -251,7 +251,7 @@ Every calculation generates a shareable URL, a printer-friendly report, and a pe
         "url": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/calculate`,
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "image": "https://dutydecoder.com/icon.svg",
+        "image": "https://dutydecoder.com/logo.png",
         "description": "Free AI-powered import duty calculator. Instantly estimate customs duties, VAT, tariffs, and total landed costs for any product shipped to 50+ countries worldwide.",
         "featureList": [
             "AI-Powered HS Code Classification",

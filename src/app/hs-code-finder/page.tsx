@@ -134,7 +134,7 @@ export default async function HSCodeFinderPage() {
         "url": `${process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com"}/hs-code-finder`,
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "image": "https://dutydecoder.com/icon.svg",
+        "image": "https://dutydecoder.com/logo.png",
         "description": "Instantly find the correct Harmonized System (HS) code for any product using advanced AI. Get confidence scores, duty rates, and classification hierarchy.",
         "featureList": [
             "Semantic Natural Language Search",

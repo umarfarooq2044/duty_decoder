@@ -13,54 +13,9 @@ export function Breadcrumbs() {
         return null;
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://dutydecoder.com";
-    const itemListElement = [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": baseUrl + "/"
-        }
-    ];
-
-    paths.forEach((path, index) => {
-        const href = `${baseUrl}/${paths.slice(0, index + 1).join('/')}/`;
-        let displayPath = path;
-        const routeMatch = path.match(/(.+?)-from-([a-z]{2})-to-([a-z]{2})(?:-\w+)?$/i);
-        if (routeMatch) {
-            try {
-                const productPart = routeMatch[1] || "";
-                const originCode = (routeMatch[2] || "").toUpperCase();
-                const destCode = (routeMatch[3] || "").toUpperCase();
-                const originName = new Intl.DisplayNames(['en'], { type: 'region' }).of(originCode) || originCode;
-                const destName = new Intl.DisplayNames(['en'], { type: 'region' }).of(destCode) || destCode;
-                displayPath = `${productPart} from ${originName} to ${destName}`;
-            } catch (e) {}
-        }
-        const formattedPath = displayPath
-            .replace(/-/g, ' ')
-            .replace(/\b\w/g, char => char.toUpperCase());
-
-        itemListElement.push({
-            "@type": "ListItem",
-            "position": index + 2,
-            "name": formattedPath,
-            "item": href
-        });
-    });
-
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": itemListElement
-    };
-
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-            />
+            {/* BreadcrumbList JSON-LD is emitted by each page (with proper names), not here, to avoid duplicates. */}
             <nav aria-label="Breadcrumb" className="breadcrumbs-container">
             <ol className="breadcrumbs-list">
                 <li className="breadcrumb-item">
@@ -73,7 +28,7 @@ export function Breadcrumbs() {
 
                 {paths.map((path, index) => {
                     const isLast = index === paths.length - 1;
-                    const href = `/${paths.slice(0, index + 1).join('/')}`;
+                    const href = `/${paths.slice(0, index + 1).join('/')}/`;
 
                     // If it's a generated route slug, translate country codes first
                     let displayPath = path;
